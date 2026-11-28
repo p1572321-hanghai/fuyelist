@@ -64,7 +64,19 @@ test('all public pages share the theme, motion toggle and active navigation', ()
 test('catalog and curated project counts remain intact', () => {
   const context = vm.createContext({ window: {} });
   vm.runInContext(read('dist/data.js'), context);
-  assert.equal(context.window.CASES.length, 447);
+  assert.equal(context.window.CASES.length, 453);
+  for (const name of ['highlights', 'guides', 'catalog-summary']) vm.runInContext(read('dist/' + name + '.js'), context);
+  const w = context.window;
+  assert.equal(w.HIGHLIGHTS.length, w.CASES.length);
+  assert.equal(w.GUIDES.length, w.CASES.length);
+  assert.equal(w.CATALOG_SUMMARY.caseCount, w.CASES.length);
+  assert.equal(w.CATALOG_SUMMARY.sourceCount, new Set(w.CASES.map(c => c.sourceId)).size);
+  assert.equal(new Set(w.CASES.map(c => c.id)).size, w.CASES.length);
+  for (const c of w.CASES.slice(-6)) {
+    assert.equal(c.metric, w.HIGHLIGHTS[c.id - 1][0]);
+    assert.deepEqual(c.guide, w.GUIDES[c.id - 1]);
+    assert.ok(c.note && c.url.endsWith(c.sourceId));
+  }
   assert.equal((read('dist/sidehustle/index.html').match(/class="project"/g) || []).length, 169);
 });
 
