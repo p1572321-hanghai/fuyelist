@@ -1,8 +1,8 @@
 window.CATALOG_SUMMARY = {
-  "caseCount": 453,
-  "sourceCount": 189,
-  "addedCases": 6,
-  "addedSourceCount": 4,
+  "caseCount": 455,
+  "sourceCount": 191,
+  "addedCases": 2,
+  "addedSourceCount": 2,
   "platforms": {
     "微信公众号": 44,
     "YouTube": 23,
@@ -16,15 +16,15 @@ window.CATALOG_SUMMARY = {
     "X": 6,
     "淘宝": 2,
     "B站": 17,
-    "TEMU": 1,
+    "TEMU": 2,
     "企业微信": 6,
     "TikTok": 11,
     "微信私域": 29,
-    "飞书": 4,
+    "飞书": 5,
     "快手": 6,
     "通用工具": 35
   },
-  "sourceWindow": "2026-01-01—2026-11-28",
-  "curatedOn": "2026-11-28",
-  "method": "保留原447条，核实4篇原文，新增6条问题案例。保留作者自述、结果口径与归因限制；未穷尽社区内容。"
+  "sourceWindow": "2026-01-01—2026-11-30",
+  "curatedOn": "2026-11-30",
+  "method": "保留原453条，核实2篇原文，新增2条已实践流程案例。保留定性反馈、作者自述与归因限制；未穷尽社区内容。"
 };

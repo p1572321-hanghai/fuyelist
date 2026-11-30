@@ -64,7 +64,7 @@ test('all public pages share the theme, motion toggle and active navigation', ()
 test('catalog and curated project counts remain intact', () => {
   const context = vm.createContext({ window: {} });
   vm.runInContext(read('dist/data.js'), context);
-  assert.equal(context.window.CASES.length, 453);
+  assert.equal(context.window.CASES.length, 455);
   for (const name of ['highlights', 'guides', 'catalog-summary']) vm.runInContext(read('dist/' + name + '.js'), context);
   const w = context.window;
   assert.equal(w.HIGHLIGHTS.length, w.CASES.length);
